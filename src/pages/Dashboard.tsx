@@ -1,10 +1,10 @@
 import {
-  Car, Users, Truck, DollarSign, Clock, CheckCircle, AlertTriangle, TrendingUp,
-  MapPin, Phone, ArrowRight
+  Car, Users, DollarSign, Clock, AlertTriangle,
+  MapPin, ArrowRight
 } from 'lucide-react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
-  PieChart, Pie, Cell, LineChart, Line, Legend
+  PieChart, Pie, Cell, Legend
 } from 'recharts';
 import { useNavigate } from 'react-router-dom';
 import StatCard from '../components/ui/StatCard';
@@ -153,7 +153,7 @@ export default function Dashboard() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
               <XAxis dataKey="month" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
-              <Tooltip formatter={(v: number) => [`$${v.toLocaleString()}`, 'Revenue']} />
+              <Tooltip formatter={(v: unknown) => [`$${Number(v).toLocaleString()}`, 'Revenue']} />
               <Bar dataKey="revenue" fill="#2563eb" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
@@ -177,7 +177,7 @@ export default function Dashboard() {
                   <Cell key={i} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip formatter={(v: number) => [v.toLocaleString(), 'Trips']} />
+              <Tooltip formatter={(v: unknown) => [Number(v).toLocaleString(), 'Trips']} />
             </PieChart>
           </ResponsiveContainer>
           <div className="space-y-1.5 mt-2">

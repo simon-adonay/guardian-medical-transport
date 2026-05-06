@@ -3,7 +3,7 @@ import {
   LineChart, Line, PieChart, Pie, Cell, Legend, AreaChart, Area
 } from 'recharts';
 import { Download, TrendingUp, TrendingDown, DollarSign, Clock, Star } from 'lucide-react';
-import { revenueChartData, tripsByBrokerData, weeklyTripsData, mockDrivers, mockTrips } from '../data/mockData';
+import { revenueChartData, tripsByBrokerData, weeklyTripsData, mockDrivers } from '../data/mockData';
 
 const onTimeData = [
   { month: 'Nov', rate: 93.1 },
@@ -20,12 +20,6 @@ const tripTypeData = [
   { name: 'Stretcher', value: 560, color: '#dc2626' },
 ];
 
-const driverPerformanceData = mockDrivers.map(d => ({
-  name: d.name.split(' ')[0],
-  trips: d.tripsCompleted,
-  rating: d.rating,
-  onTime: d.onTimeRate,
-}));
 
 const monthlyMileageData = [
   { month: 'Nov', miles: 8420 },
@@ -129,7 +123,7 @@ export default function Reports() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
               <XAxis dataKey="month" tick={{ fontSize: 12 }} />
               <YAxis tick={{ fontSize: 12 }} tickFormatter={v => `$${(v / 1000).toFixed(0)}k`} />
-              <Tooltip formatter={(v: number) => [`$${v.toLocaleString()}`, 'Revenue']} />
+              <Tooltip formatter={(v: unknown) => [`$${Number(v).toLocaleString()}`, 'Revenue']} />
               <Area
                 type="monotone"
                 dataKey="revenue"
@@ -148,7 +142,7 @@ export default function Reports() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
               <XAxis dataKey="month" tick={{ fontSize: 12 }} />
               <YAxis domain={[88, 100]} tick={{ fontSize: 12 }} tickFormatter={v => `${v}%`} />
-              <Tooltip formatter={(v: number) => [`${v}%`, 'On-Time Rate']} />
+              <Tooltip formatter={(v: unknown) => [`${v}%`, 'On-Time Rate']} />
               <Line type="monotone" dataKey="rate" stroke="#0f766e" strokeWidth={2} dot={{ fill: '#0f766e', r: 4 }} />
             </LineChart>
           </ResponsiveContainer>
@@ -172,7 +166,7 @@ export default function Reports() {
                   <Cell key={i} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip formatter={(v: number) => [v.toLocaleString(), 'Trips']} />
+              <Tooltip formatter={(v: unknown) => [Number(v).toLocaleString(), 'Trips']} />
             </PieChart>
           </ResponsiveContainer>
           <div className="space-y-1 mt-2">
@@ -203,7 +197,7 @@ export default function Reports() {
                   <Cell key={i} fill={entry.color} />
                 ))}
               </Pie>
-              <Tooltip formatter={(v: number) => [v.toLocaleString(), 'Trips']} />
+              <Tooltip formatter={(v: unknown) => [Number(v).toLocaleString(), 'Trips']} />
             </PieChart>
           </ResponsiveContainer>
           <div className="space-y-1 mt-2">
@@ -226,7 +220,7 @@ export default function Reports() {
               <CartesianGrid strokeDasharray="3 3" stroke="#f3f4f6" />
               <XAxis dataKey="month" tick={{ fontSize: 11 }} />
               <YAxis tick={{ fontSize: 11 }} tickFormatter={v => `${(v / 1000).toFixed(0)}k`} />
-              <Tooltip formatter={(v: number) => [v.toLocaleString(), 'Miles']} />
+              <Tooltip formatter={(v: unknown) => [Number(v).toLocaleString(), 'Miles']} />
               <Bar dataKey="miles" fill="#7c3aed" radius={[3, 3, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>

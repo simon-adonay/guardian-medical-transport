@@ -106,13 +106,6 @@ export default function Billing() {
   const totalPending = mockInvoices.filter(i => ['sent', 'draft'].includes(i.status)).reduce((s, i) => s + i.total, 0);
   const totalOverdue = mockInvoices.filter(i => i.status === 'overdue').reduce((s, i) => s + i.total, 0);
 
-  const statusColors: Record<string, string> = {
-    draft: 'bg-gray-100 border-gray-200',
-    sent: 'bg-blue-50 border-blue-200',
-    paid: 'bg-green-50 border-green-200',
-    overdue: 'bg-red-50 border-red-200',
-    disputed: 'bg-orange-50 border-orange-200',
-  };
 
   return (
     <div className="space-y-4">

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Phone, Mail, TrendingUp, Download, RefreshCw, ExternalLink, DollarSign } from 'lucide-react';
+import { Plus, Phone, Mail, Download, RefreshCw, ExternalLink } from 'lucide-react';
 import StatusBadge from '../components/ui/StatusBadge';
 import Modal from '../components/ui/Modal';
 import { mockBrokers, mockTrips } from '../data/mockData';
@@ -14,9 +14,6 @@ const pendingLoads = [
 ];
 
 function BrokerCard({ broker, onClick }: { broker: Broker; onClick: () => void }) {
-  const brokerTrips = mockTrips.filter(t => t.brokerId === broker.id);
-  const completedToday = brokerTrips.filter(t => t.status === 'completed').length;
-
   return (
     <div className="card p-5 hover:shadow-md cursor-pointer transition-shadow" onClick={onClick}>
       <div className="flex items-start gap-4">

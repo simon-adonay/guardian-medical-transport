@@ -11,12 +11,6 @@ export default function Header({ onMenuClick, title }: HeaderProps) {
   const [notifOpen, setNotifOpen] = useState(false);
   const unread = mockNotifications.filter(n => !n.read).length;
 
-  const severityColor: Record<string, string> = {
-    info: 'bg-blue-50 border-blue-200',
-    warning: 'bg-yellow-50 border-yellow-200',
-    error: 'bg-red-50 border-red-200',
-    success: 'bg-green-50 border-green-200',
-  };
   const dotColor: Record<string, string> = {
     info: 'bg-blue-500',
     warning: 'bg-yellow-500',

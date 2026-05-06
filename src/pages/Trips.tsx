@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Plus, Filter, Search, Download, MapPin, Clock, User, Car,
-  ChevronDown, Phone, AlertCircle, CheckCircle2, RefreshCw
+  AlertCircle, CheckCircle2
 } from 'lucide-react';
 import StatusBadge from '../components/ui/StatusBadge';
 import Modal from '../components/ui/Modal';
@@ -18,7 +18,7 @@ const statusFilters: { value: 'all' | TripStatus; label: string }[] = [
   { value: 'cancelled', label: 'Cancelled' },
 ];
 
-function TripDetail({ trip, onClose }: { trip: Trip; onClose: () => void }) {
+function TripDetail({ trip }: { trip: Trip; onClose: () => void }) {
   const [driverId, setDriverId] = useState(trip.driverId ?? '');
   const [vehicleId, setVehicleId] = useState(trip.vehicleId ?? '');
   const availableDrivers = mockDrivers.filter(d => d.status === 'available' || d.id === trip.driverId);

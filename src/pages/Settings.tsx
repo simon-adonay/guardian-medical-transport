@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import {
   Building2, Bell, Shield, Users, CreditCard, Truck, Globe, ChevronRight,
-  Check, Phone, Mail, MapPin, Save
+  Check, Phone, Mail, Save
 } from 'lucide-react';
 
 const sections = [

@@ -1,7 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Car, Users, Truck, MapPin, Calendar,
-  Building2, FileText, BarChart2, Settings, X, Shield, Bell
+  Building2, FileText, BarChart2, Settings, X, Shield
 } from 'lucide-react';
 
 const navItems = [

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Navigation, MapPin, Phone, Clock, User, RefreshCw, Zap } from 'lucide-react';
+import { Navigation, MapPin, Phone, RefreshCw, Zap } from 'lucide-react';
 import StatusBadge from '../components/ui/StatusBadge';
 import { mockTrips, mockDrivers, mockVehicles } from '../data/mockData';
 

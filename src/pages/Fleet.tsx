@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Search, Truck, AlertTriangle, CheckCircle2, Tool, Wrench } from 'lucide-react';
+import { Plus, Search, Truck, AlertTriangle, CheckCircle2 } from 'lucide-react';
 import StatusBadge from '../components/ui/StatusBadge';
 import Modal from '../components/ui/Modal';
 import { mockVehicles, mockDrivers } from '../data/mockData';

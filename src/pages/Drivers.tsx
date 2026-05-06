@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Plus, Search, Phone, Mail, Star, Award, Car, Edit2, AlertTriangle } from 'lucide-react';
+import { Plus, Search, Phone, Mail, Star, Award, Car, AlertTriangle } from 'lucide-react';
 import StatusBadge from '../components/ui/StatusBadge';
 import Modal from '../components/ui/Modal';
 import { mockDrivers, mockVehicles, mockTrips } from '../data/mockData';
@@ -76,8 +76,6 @@ function DriverCard({ driver, onClick }: { driver: Driver; onClick: () => void }
 function DriverDetail({ driver }: { driver: Driver }) {
   const vehicle = mockVehicles.find(v => v.id === driver.vehicleId);
   const driverTrips = mockTrips.filter(t => t.driverId === driver.id);
-  const completed = driverTrips.filter(t => t.status === 'completed').length;
-  const cancelled = driverTrips.filter(t => t.status === 'cancelled').length;
 
   return (
     <div className="space-y-5">

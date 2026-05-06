@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, Clock, User } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Plus, Clock } from 'lucide-react';
 import StatusBadge from '../components/ui/StatusBadge';
 import { mockTrips, mockDrivers } from '../data/mockData';
 import { format, addDays, startOfWeek, isSameDay } from 'date-fns';
@@ -24,9 +24,6 @@ export default function Schedule() {
     setCurrentDate(prev => addDays(prev, viewMode === 'day' ? dir : dir * 7));
   };
 
-  const filteredDrivers = driverFilter === 'all'
-    ? mockDrivers
-    : mockDrivers.filter(d => d.id === driverFilter);
 
   const tripsForDate = (date: Date) =>
     mockTrips.filter(t => {
